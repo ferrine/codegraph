@@ -126,6 +126,7 @@ export const LANGUAGES = [
   'erlang',
   'elixir',
   'terraform',
+  'proto',
   'unknown',
 ] as const;
 
