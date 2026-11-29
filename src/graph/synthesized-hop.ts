@@ -98,6 +98,12 @@ export function describeSynthesizedHop(edge: Edge | null | undefined): Synthesiz
         `generated from ${quoted(m.protoName, 'a .proto declaration')}${m.tag !== undefined ? ` (tag ${String(m.tag)})` : ''}`,
         m.match === 'declaring-type' ? ' — the generated type that declares it' : '',
       );
+    case 'inertia-prop':
+      // Inertia: a page component reading a prop its server render call hands it.
+      return hop(
+        `Inertia prop ${quoted(m.serverKey, 'a prop')} of ${quoted(m.page, 'a page')}`,
+        m.clientKey && m.clientKey !== m.serverKey ? ` — read as \`${String(m.clientKey)}\`` : '',
+      );
     default:
       // redux-thunk, cpp-override, gin-middleware-chain, flutter-build, …
       return hop(by.replace(/-/g, ' '));

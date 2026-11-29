@@ -116,6 +116,13 @@ describe('describeSynthesizedHop', () => {
       'generated from `acme.v1.Item.name` (tag 2)',
       ' — the generated type that declares it',
     ],
+    // An Inertia page reading its server's prop, verbatim and across the camelize boundary.
+    [{ synthesizedBy: 'inertia-prop', page: 'Reports/Index', serverKey: 'total', clientKey: 'total' }, 'Inertia prop `total` of `Reports/Index`', ''],
+    [
+      { synthesizedBy: 'inertia-prop', page: 'Reports/Index', serverKey: 'user_display_name', clientKey: 'userDisplayName' },
+      'Inertia prop `user_display_name` of `Reports/Index`',
+      ' — read as `userDisplayName`',
+    ],
     // The detail only the call paths print.
     [{ synthesizedBy: 'queue-job', event: 'send-email', queue: 'emails' }, 'queue job `send-email`', ' on `emails`'],
     [{ synthesizedBy: 'event-bus', channel: 'socket', event: 'chat', tier: 'client→server' }, 'socket message `chat`', ' → server'],

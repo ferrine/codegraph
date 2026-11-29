@@ -42,6 +42,7 @@ import { vueRouterLinkEdges } from './vue-router-synthesizer';
 import { angularTemplateEdges } from './angular-template-synthesizer';
 import { svelteKitLinkEdges, svelteKitPageComponentEdges } from './sveltekit-synthesizer';
 import { protobufContractEdges } from './protobuf-contract-synthesizer';
+import { inertiaPropEdges } from './inertia-prop-synthesizer';
 import { createYielder, type MaybeYield } from './cooperative-yield';
 import { crossTierEdges, hasCrossTierPattern, hasTestRequestPattern, testRequestEdges } from './tier-synthesizer';
 import { hasTauriPattern, tauriEdges } from './tauri-synthesizer';
@@ -5450,6 +5451,10 @@ export const SYNTH_PASSES: SynthPassDef[] = [
   // language. Gated on the project having protos at all; the join is
   // stem-to-stem, so a repo with no generated peers is a no-op.
   { name: 'protobufContractEdges', gate: (has) => has('proto'), run: (_q, c, y) => protobufContractEdges(c, y) },
+  // Inertia prop map to the page component that reads it. The render call is
+  // PHP, Ruby or Elixir, so a project with none of them is skipped here; the
+  // pass itself returns at once unless the project declares Inertia.
+  { name: 'inertiaPropEdges', gate: (has) => has('php', 'ruby', 'elixir'), run: (_q, c, y) => inertiaPropEdges(c, y) },
 ];
 
 /**

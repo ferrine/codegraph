@@ -342,6 +342,7 @@ CodeGraph detects web-framework routing files and emits `route` nodes linked by 
 | **Rails** | `get '/x', to: 'users#index'`, hash-rocket `=>` syntax |
 | **Phoenix** | `get "/x", UserController, :index` and the other verbs inside nested `scope "/api", MyAppWeb do` blocks, `resources`, `forward`, `live`; `plug` pipeline entries |
 | **Spring** | `@GetMapping`, `@PostMapping`, `@RequestMapping` on methods |
+| **Inertia** | `Inertia::render`, `render inertia:`, `render_inertia` — server prop keys become symbols linked to the page component that reads them, across the adapter's camelize transform (Laravel / Rails / Phoenix) |
 | **Play** | `GET`/`POST`/… verb routes in `conf/routes` → `Controller.method` actions (Scala + Java) |
 | **Gin / chi / gorilla / mux** | `r.GET(...)`, `router.HandleFunc(...)` |
 | **Axum / actix / Rocket** | `.route("/x", get(handler))` |
